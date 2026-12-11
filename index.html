@@ -1,823 +1,321 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="google-site-verification" content="kad3lbeyr60w0X_oHqAfLVj5a34v0L4jxTY7yIB9zsw">
-
 <title>Dravix Digital Archive — Windows, приложения и разработки</title>
 <meta name="description" content="Dravix Digital Archive — независимый каталог выпусков Windows 10 и Windows 11, авторских проектов Dravix OS Pro, Dravix 11 Home и приложения DravixFlash.">
 <meta name="keywords" content="Dravix Digital Archive, Dravix, Windows 10, Windows 11, Windows ISO, архив Windows, DravixFlash, Dravix OS Pro, Dravix 11 Home, VagifMusaev">
 <meta name="author" content="VagifMusaev">
 <meta name="robots" content="index, follow">
 <meta name="googlebot" content="index, follow, max-image-preview:large">
-
 <link rel="canonical" href="https://vagifm34-max.github.io/Dravix/">
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1530'/%3E%3Ctext x='50' y='72' font-size='70' font-family='Arial,sans-serif' font-weight='900' text-anchor='middle' fill='%237ba4ff'%3ED%3C/text%3E%3C/svg%3E">
-<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1530'/%3E%3Ctext x='50' y='72' font-size='70' font-family='Arial,sans-serif' font-weight='900' text-anchor='middle' fill='%237ba4ff'%3ED%3C/text%3E%3C/svg%3E">
-
 <meta name="theme-color" content="#060810">
 <meta property="og:title" content="Dravix Digital Archive — Windows и собственные разработки">
 <meta property="og:description" content="Каталог выпусков Windows 10 и Windows 11, проекты Dravix и приложение DravixFlash.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vagifm34-max.github.io/Dravix/">
 <meta property="og:site_name" content="Dravix Digital Archive">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1530'/%3E%3Ctext x='50' y='72' font-size='70' font-family='Arial' font-weight='900' text-anchor='middle' fill='%237ba4ff'%3ED%3C/text%3E%3C/svg%3E">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 :root {
-  --bg:#05060a;
-  --panel:#0b0f19;
-  --panel2:#101626;
-  --blue:#5488ff;
-  --cyan:#67d7ff;
-  --text:#f6f8ff;
-  --muted:#929db3;
-  --border:rgba(255,255,255,.09);
-  --glow:rgba(57,112,255,.2);
+ --bg:#05060a; --panel:#0b0f19; --panel2:#101626; --blue:#5488ff;
+ --cyan:#67d7ff; --text:#f6f8ff; --muted:#929db3;
+ --border:rgba(255,255,255,.09); --glow:rgba(57,112,255,.2);
+ --header:rgba(5,6,10,.82); --input:#090d16; --card:rgba(255,255,255,.025);
 }
-
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; scroll-padding-top:90px; }
-
-body {
-  font-family:Inter,Arial,sans-serif;
-  background:
-    radial-gradient(ellipse at 50% -15%,#152957 0%,transparent 48%),
-    radial-gradient(ellipse at 100% 45%,#10152b 0%,transparent 36%),
-    var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  opacity:.22;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:42px 42px;
-  mask-image:linear-gradient(to bottom,#000,transparent 85%);
-}
-
-a { color:inherit; text-decoration:none; }
-button,input { font:inherit; }
-.wrap { width:min(1160px,calc(100% - 36px)); margin:auto; }
-
-header {
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(5,6,10,.8);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(22px);
-}
-
-.nav {
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-  font-size:22px;
-  letter-spacing:-.8px;
-}
-
-.brand-icon {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(110,155,255,.5);
-  border-radius:14px;
-  background:linear-gradient(145deg,#1b2c52,#0a1020);
-  box-shadow:0 0 30px rgba(70,120,255,.2);
-  overflow:hidden;
-}
-
-.brand-icon img { width:100%; height:100%; object-fit:cover; }
-.brand-icon .fallback { font-size:23px; color:#79a5ff; }
-
-.nav-links { display:flex; align-items:center; gap:18px; }
-.nav-links a { font-size:12px; color:#a8b1c3; transition:.2s; }
-.nav-links a:hover { color:#fff; }
-
-.nav-cta {
-  padding:11px 16px;
-  border:1px solid rgba(100,145,255,.4);
-  border-radius:11px;
-  background:rgba(70,115,255,.12);
-  color:white!important;
-}
-
-.hero { padding:100px 0 75px; text-align:center; }
-
-.pill {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:9px 14px;
-  border:1px solid rgba(116,155,255,.24);
-  border-radius:999px;
-  background:rgba(55,100,220,.09);
-  color:#c4d4ff;
-  font-size:11px;
-  letter-spacing:.5px;
-}
-
-.pulse {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#5bffbd;
-  box-shadow:0 0 14px #5bffbd;
-}
-
-.hero h1 {
-  margin:28px auto 0;
-  font-size:clamp(49px,8vw,91px);
-  line-height:.99;
-  letter-spacing:-5px;
-  font-weight:900;
-}
-
-.gradient {
-  color:#7ba4ff;
-  background:linear-gradient(90deg,#7b9dff,#54d7ff,#a4b8ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-
-.hero p {
-  max-width:650px;
-  margin:24px auto 0;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.9;
-}
-
-.actions {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:30px;
-}
-
-.btn {
-  min-height:46px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:0 19px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#101522;
-  color:#fff;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-  transition:transform .2s,border-color .2s,box-shadow .2s;
-}
-
-.btn:hover {
-  transform:translateY(-3px);
-  border-color:rgba(125,165,255,.55);
-}
-
-.btn-primary {
-  border-color:#628dff;
-  background:linear-gradient(135deg,#6794ff,#3566e9);
-  box-shadow:0 8px 30px rgba(55,105,255,.22);
-}
-
-.btn-primary:hover { box-shadow:0 12px 38px rgba(55,105,255,.38); }
-
-.showcase {
-  position:relative;
-  max-width:860px;
-  margin:65px auto 0;
-  padding:1px;
-  border-radius:24px;
-  background:linear-gradient(135deg,rgba(112,160,255,.65),rgba(255,255,255,.04),rgba(68,115,255,.3));
-  box-shadow:0 30px 100px rgba(0,0,0,.45);
-}
-
-.showcase-inner {
-  padding:35px 25px 40px;
-  border-radius:23px;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(60,110,255,.23),transparent 65%),
-    #090d17;
-}
-
-.big-windows {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:5px;
-  width:76px;
-  height:76px;
-  margin:0 auto 24px;
-  transform:perspective(150px) rotateY(-8deg);
-}
-
-.big-windows i {
-  background:linear-gradient(140deg,#8bb7ff,#3670ff);
-  box-shadow:0 0 22px rgba(65,125,255,.24);
-}
-
-.showcase h2 { font-size:30px; letter-spacing:-1px; }
-.showcase p { margin-top:9px; color:var(--muted); font-size:12px; }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  max-width:720px;
-  margin:28px auto 0;
-}
-
-.stat {
-  padding:17px 10px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:rgba(255,255,255,.025);
-}
-
-.stat strong { display:block; font-size:20px; }
-.stat span { display:block; margin-top:5px; color:var(--muted); font-size:10px; }
-
-.section { padding:78px 0; }
-.section-top { margin-bottom:29px; }
-
-.eyebrow {
-  margin-bottom:11px;
-  color:#7ea3ff;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-.section h2 {
-  font-size:clamp(31px,5vw,47px);
-  letter-spacing:-2px;
-  line-height:1.1;
-}
-
-.description {
-  max-width:680px;
-  margin-top:13px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.85;
-}
-
-.glass {
-  border:1px solid var(--border);
-  border-radius:20px;
-  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--panel);
-  box-shadow:0 20px 60px rgba(0,0,0,.17);
-}
-
-.creator-grid {
-  display:grid;
-  grid-template-columns:.8fr 1.5fr;
-  gap:16px;
-}
-
-.creator-card,.about-card { padding:30px; }
-
-.avatar {
-  width:65px;
-  height:65px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  border-radius:19px;
-  border:1px solid rgba(125,165,255,.35);
-  background:linear-gradient(135deg,#1c3d86,#101629);
-  box-shadow:0 0 35px rgba(65,110,255,.2);
-  font-weight:900;
-  font-size:20px;
-}
-
-.avatar img { width:100%; height:100%; object-fit:cover; }
-.creator-card h3 { margin-top:23px; font-size:24px; }
-.creator-card p,.about-card p { margin-top:10px; color:var(--muted); font-size:12px; line-height:1.9; }
-.creator-card .btn { margin-top:24px; }
-.about-card h3 { font-size:21px; }
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:23px;
-}
-
-.feature {
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:rgba(255,255,255,.02);
-}
-
-.feature strong { display:block; font-size:12px; }
-.feature span { display:block; margin-top:6px; color:var(--muted); font-size:10px; }
-
-.project-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-
-.project {
-  position:relative;
-  overflow:hidden;
-  padding:28px;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-
-.project:hover {
-  transform:translateY(-4px);
-  border-color:rgba(105,150,255,.4);
-  box-shadow:0 22px 55px rgba(0,0,0,.3);
-}
-
-.project:before {
-  content:"";
-  position:absolute;
-  width:190px;
-  height:190px;
-  right:-95px;
-  top:-100px;
-  border-radius:50%;
-  background:rgba(65,115,255,.15);
-  filter:blur(35px);
-  pointer-events:none;
-}
-
-.project-no { color:#6e9bff; font-size:10px; font-weight:800; letter-spacing:1.5px; }
-.project h3 { position:relative; margin-top:22px; font-size:25px; }
-.project p { position:relative; margin-top:11px; color:var(--muted); font-size:12px; line-height:1.9; }
-
-.status {
-  display:inline-flex;
-  margin-top:22px;
-  padding:8px 11px;
-  border:1px solid rgba(255,190,95,.2);
-  border-radius:8px;
-  background:rgba(255,190,95,.06);
-  color:#ffd08a;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.6px;
-}
-
-.status-ready {
-  border-color:rgba(91,255,189,.22);
-  background:rgba(91,255,189,.06);
-  color:#80ffcb;
-}
-
-.notice {
-  margin-top:20px;
-  padding:22px;
-  border:1px solid rgba(83,135,255,.25);
-  border-radius:16px;
-  background:linear-gradient(120deg,rgba(58,103,230,.12),rgba(255,255,255,.015));
-}
-
-.notice strong { font-size:13px; }
-.notice p { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.8; }
-
-.search { margin-bottom:22px; }
-
-.search input {
-  width:100%;
-  height:55px;
-  padding:0 18px;
-  outline:none;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:#090d16;
-  color:white;
-}
-
-.search input:focus {
-  border-color:#527fff;
-  box-shadow:0 0 0 4px rgba(65,110,255,.1);
-}
-
-.search input::placeholder { color:#707b90; }
-
-.windows-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-
-.windows-card {
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  padding:23px;
-  transition:transform .22s,border-color .22s,box-shadow .22s;
-}
-
-.windows-card:hover {
-  transform:translateY(-4px);
-  border-color:rgba(107,153,255,.4);
-  box-shadow:0 22px 55px rgba(0,0,0,.3);
-}
-
-.windows-logo {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:3px;
-  width:37px;
-  height:37px;
-  margin-bottom:19px;
-}
-
-.windows-logo i { background:linear-gradient(135deg,#8bb6ff,#3b72f6); }
-
-.version {
-  color:#7da1ff;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-
-.windows-card h3 { margin-top:7px; font-size:25px; letter-spacing:-.7px; }
-.windows-card p { margin-top:8px; color:var(--muted); font-size:11px; line-height:1.7; }
-.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:15px; }
-
-.tag {
-  padding:6px 8px;
-  border:1px solid var(--border);
-  border-radius:7px;
-  background:rgba(255,255,255,.025);
-  color:#aeb9ce;
-  font-size:9px;
-}
-
-.download { margin-top:auto; padding-top:22px; }
-.download .btn { width:100%; min-height:41px; font-size:11px; }
-.hidden { display:none!important; }
-
-.help-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.help-card { padding:23px; }
-.help-card .num { color:#7ea3ff; font-size:11px; font-weight:800; }
-.help-card h3 { margin-top:15px; font-size:16px; }
-.help-card p { margin-top:9px; color:var(--muted); font-size:11px; line-height:1.8; }
-
-.contact {
-  padding:55px 25px;
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,rgba(60,105,255,.2),transparent 65%),var(--panel);
-}
-
-.contact .description { margin-left:auto; margin-right:auto; }
-.contact .actions { margin-top:24px; }
-footer { margin-top:25px; border-top:1px solid var(--border); }
-
-.footer-inner {
-  min-height:100px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.footer-brand { font-size:13px; font-weight:800; }
-.footer-inner p { margin-top:7px; color:#758096; font-size:10px; }
-.footer-copy { color:#758096; font-size:10px; }
-
-@media(max-width:1000px) {
-  .nav-links { gap:11px; }
-  .nav-links a { font-size:10px; }
-}
-
-@media(max-width:900px) {
-  .windows-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .creator-grid { grid-template-columns:1fr; }
-}
-
-@media(max-width:650px) {
-  .wrap { width:calc(100% - 28px); }
-  .nav { min-height:64px; }
-  .nav-links { display:none; }
-  .hero { padding:70px 0 45px; }
-  .hero h1 { letter-spacing:-3px; }
-  .hero p { font-size:13px; }
-  .showcase { margin-top:42px; }
-  .showcase-inner { padding:29px 15px 32px; }
-  .section { padding:58px 0; }
-  .windows-grid,.project-grid,.help-grid { grid-template-columns:1fr; }
-  .stats { gap:7px; }
-  .stat strong { font-size:17px; }
-  .stat span { font-size:9px; }
-  .creator-card,.about-card,.project { padding:23px; }
-  .footer-inner { padding:23px 0; flex-direction:column; align-items:flex-start; justify-content:center; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:dark}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% -15%,#152957 0%,transparent 48%),radial-gradient(ellipse at 100% 45%,#10152b 0%,transparent 36%),var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:100;background:var(--header);border-bottom:1px solid var(--border);backdrop-filter:blur(22px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:-.8px}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(110,155,255,.5);border-radius:14px;background:linear-gradient(145deg,#1b2c52,#0a1020);box-shadow:0 0 30px rgba(70,120,255,.2);overflow:hidden}
+.brand-icon img{width:100%;height:100%;object-fit:cover}.brand-icon .fallback{font-size:23px;color:#79a5ff}
+.nav-links{display:flex;align-items:center;gap:18px}.nav-links a{font-size:12px;color:var(--muted);transition:.2s}.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:11px 16px;border:1px solid rgba(100,145,255,.4);border-radius:11px;background:rgba(70,115,255,.12);color:var(--text)!important}
+.hero{padding:100px 0 75px;text-align:center}.pill{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(116,155,255,.24);border-radius:999px;background:rgba(55,100,220,.09);color:#c4d4ff;font-size:11px;letter-spacing:.5px}
+.pulse{width:7px;height:7px;border-radius:50%;background:#5bffbd;box-shadow:0 0 14px #5bffbd}
+.hero h1{margin:28px auto 0;font-size:clamp(49px,8vw,91px);line-height:.99;letter-spacing:-5px;font-weight:900}
+.gradient{color:#7ba4ff;background:linear-gradient(90deg,#7b9dff,#54d7ff,#a4b8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:650px;margin:24px auto 0;color:var(--muted);font-size:15px;line-height:1.9}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 19px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);border-color:rgba(125,165,255,.55)}
+.btn-primary{border-color:#628dff;background:linear-gradient(135deg,#6794ff,#3566e9);box-shadow:0 8px 30px rgba(55,105,255,.22)}
+.showcase{position:relative;max-width:860px;margin:65px auto 0;padding:1px;border-radius:24px;background:linear-gradient(135deg,rgba(112,160,255,.65),rgba(255,255,255,.04),rgba(68,115,255,.3));box-shadow:0 30px 100px rgba(0,0,0,.25)}
+.showcase-inner{padding:35px 25px 40px;border-radius:23px;background:radial-gradient(ellipse at 50% 0%,rgba(60,110,255,.23),transparent 65%),var(--panel)}
+.big-windows{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:76px;height:76px;margin:0 auto 24px;transform:perspective(150px) rotateY(-8deg)}
+.big-windows i,.windows-logo i{background:linear-gradient(140deg,#8bb7ff,#3670ff);box-shadow:0 0 22px rgba(65,125,255,.24)}
+.showcase h2{font-size:30px;letter-spacing:-1px}.showcase p{margin-top:9px;color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:28px auto 0}
+.stat{padding:17px 10px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.stat strong{display:block;font-size:20px}.stat span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.section{padding:78px 0}.section-top{margin-bottom:29px}
+.eyebrow{margin-bottom:11px;color:#7ea3ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.section h2{font-size:clamp(31px,5vw,47px);letter-spacing:-2px;line-height:1.1}
+.description{max-width:680px;margin-top:13px;color:var(--muted);font-size:13px;line-height:1.85}
+.glass{border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.12)}
+.creator-grid{display:grid;grid-template-columns:.8fr 1.5fr;gap:16px}.creator-card,.about-card{padding:30px}
+.avatar{width:65px;height:65px;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:1px solid rgba(125,165,255,.35);background:linear-gradient(135deg,#1c3d86,#101629);box-shadow:0 0 35px rgba(65,110,255,.2);font-weight:900;font-size:20px}
+.avatar img{width:100%;height:100%;object-fit:cover}.creator-card h3{margin-top:23px;font-size:24px}
+.creator-card p,.about-card p{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.9}.creator-card .btn{margin-top:24px}.about-card h3{font-size:21px}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:23px}
+.feature{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.feature strong{display:block;font-size:12px}.feature span{display:block;margin-top:6px;color:var(--muted);font-size:10px}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.project{position:relative;overflow:hidden;padding:28px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.project:hover{transform:translateY(-4px);border-color:rgba(105,150,255,.4);box-shadow:0 22px 55px rgba(0,0,0,.2)}
+.project:before{content:"";position:absolute;width:190px;height:190px;right:-95px;top:-100px;border-radius:50%;background:rgba(65,115,255,.15);filter:blur(35px);pointer-events:none}
+.project-no{color:#6e9bff;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.project h3{position:relative;margin-top:22px;font-size:25px}.project p{position:relative;margin-top:11px;color:var(--muted);font-size:12px;line-height:1.9}
+.status{display:inline-flex;margin-top:22px;padding:8px 11px;border:1px solid rgba(255,190,95,.2);border-radius:8px;background:rgba(255,190,95,.06);color:#ffd08a;font-size:9px;font-weight:800;letter-spacing:.6px}
+.status-ready{border-color:rgba(91,255,189,.22);background:rgba(91,255,189,.06);color:#80ffcb}
+.notice{margin-top:20px;padding:22px;border:1px solid rgba(83,135,255,.25);border-radius:16px;background:linear-gradient(120deg,rgba(58,103,230,.12),rgba(255,255,255,.015))}
+.notice strong{font-size:13px}.notice p{margin-top:9px;color:var(--muted);font-size:12px;line-height:1.8}
+.search{margin-bottom:22px}.search input{width:100%;height:55px;padding:0 18px;outline:none;border:1px solid var(--border);border-radius:14px;background:var(--input);color:var(--text)}
+.search input:focus{border-color:#527fff;box-shadow:0 0 0 4px rgba(65,110,255,.1)}.search input::placeholder{color:#707b90}
+.windows-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.windows-card{display:flex;flex-direction:column;min-width:0;padding:23px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.windows-card:hover{transform:translateY(-4px);border-color:rgba(107,153,255,.4);box-shadow:0 22px 55px rgba(0,0,0,.2)}
+.windows-logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:37px;height:37px;margin-bottom:19px}
+.version{color:#7da1ff;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.windows-card h3{margin-top:7px;font-size:25px;letter-spacing:-.7px}.windows-card p{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.tag{padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--muted);font-size:9px}
+.download{margin-top:auto;padding-top:22px}.download .btn{width:100%;min-height:41px;font-size:11px}.hidden{display:none!important}
+.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.help-card{padding:23px}
+.help-card .num{color:#7ea3ff;font-size:11px;font-weight:800}.help-card h3{margin-top:15px;font-size:16px}.help-card p{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.8}
+.contact{padding:55px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(60,105,255,.2),transparent 65%),var(--panel)}
+.contact .description{margin-left:auto;margin-right:auto}.contact .actions{margin-top:24px}
+footer{margin-top:25px;border-top:1px solid var(--border)}
+.footer-inner{min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-brand{font-size:13px;font-weight:800}.footer-inner p{margin-top:7px;color:#758096;font-size:10px}.footer-copy{color:#758096;font-size:10px}
+.hidden{display:none!important}
+
+/* Светлая тема */
+html[data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fb;--text:#172033;--muted:#647089;--border:rgba(24,42,76,.13);--header:rgba(248,250,255,.9);--input:#fff;--card:rgba(24,42,76,.035)}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 50% -15%,#dce8ff 0%,transparent 48%),radial-gradient(ellipse at 100% 45%,#e8efff 0%,transparent 36%),var(--bg)}
+html[data-theme="light"] .glass{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.78)),var(--panel);box-shadow:0 18px 55px rgba(32,55,100,.08)}
+html[data-theme="light"] .showcase-inner{background:radial-gradient(ellipse at 50% 0%,rgba(60,110,255,.12),transparent 65%),#fff}
+html[data-theme="light"] .stat,html[data-theme="light"] .feature,html[data-theme="light"] .tag{background:var(--card)}
+html[data-theme="light"] .search input{background:#fff;color:var(--text)}
+html[data-theme="light"] .btn:not(.btn-primary){background:#fff;color:#24314b;border-color:var(--border)}
+html[data-theme="light"] .contact{background:radial-gradient(ellipse at 50% 0%,rgba(60,105,255,.1),transparent 65%),#fff}
+html[data-theme="light"] .nav-links a{color:#53617a}
+html[data-theme="light"] .notice{background:linear-gradient(120deg,rgba(58,103,230,.07),rgba(255,255,255,.9))}
+
+/* Сезонные акценты */
+html[data-season="spring"] body{background-image:radial-gradient(ellipse at 50% -15%,rgba(65,145,105,.24),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(115,170,135,.13),transparent 36%)}
+html[data-season="summer"] body{background-image:radial-gradient(ellipse at 50% -15%,rgba(165,125,45,.22),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(60,145,165,.14),transparent 36%)}
+html[data-season="autumn"] body{background-image:radial-gradient(ellipse at 50% -15%,rgba(155,82,35,.25),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(115,68,35,.14),transparent 36%)}
+html[data-season="winter"] body{background-image:radial-gradient(ellipse at 50% -15%,rgba(85,140,205,.25),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(65,110,160,.14),transparent 36%)}
+html[data-season="holiday"] body{background-image:radial-gradient(ellipse at 50% -15%,rgba(35,90,165,.35),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(35,115,120,.16),transparent 36%)}
+html[data-season="holiday"] .pill{border-color:rgba(100,190,255,.4);background:rgba(40,120,200,.14)}
+html[data-season="holiday"] .hero .pill:after{content:" ✨";}
+
+#theme-picker{position:fixed;right:18px;bottom:18px;z-index:10000;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(125,155,220,.35);border-radius:14px;background:rgba(12,18,32,.94);color:#fff;box-shadow:0 10px 35px rgba(0,0,0,.22);backdrop-filter:blur(16px);font:600 12px Inter,Arial,sans-serif}
+html[data-theme="light"] #theme-picker{background:rgba(255,255,255,.96);color:#1d2940;border-color:rgba(24,42,76,.16);box-shadow:0 10px 35px rgba(30,50,90,.14)}
+#theme-picker select{max-width:118px;border:1px solid rgba(125,155,220,.3);border-radius:8px;padding:7px 8px;background:#17233d;color:#fff;font:inherit;outline:none}
+html[data-theme="light"] #theme-picker select{background:#f1f5fc;color:#1d2940;border-color:rgba(24,42,76,.16)}
+#season-effects{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90;contain:strict}
+.season-particle{position:absolute;top:-12vh;left:var(--left);opacity:var(--opacity);animation:season-fall var(--duration) linear var(--delay) infinite;user-select:none}
+@keyframes season-fall{0%{transform:translate3d(0,-12vh,0) rotate(0)}100%{transform:translate3d(var(--drift),112vh,0) rotate(360deg)}}
+html[data-season="winter"] .season-particle,html[data-season="holiday"] .season-particle{color:#e0efff;text-shadow:0 0 8px rgba(140,190,255,.65)}
+html[data-season="autumn"] .season-particle{color:#e9a45e}
+html[data-season="spring"] .season-particle{color:#f5a8c7}
+html[data-season="summer"] .season-particle{color:#ffe49a}
+@media(max-width:1000px){.nav-links{gap:11px}.nav-links a{font-size:10px}}
+@media(max-width:900px){.windows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}.nav{min-height:64px}.nav-links{display:none}.hero{padding:70px 0 45px}.hero h1{letter-spacing:-3px}.hero p{font-size:13px}.showcase{margin-top:42px}.showcase-inner{padding:29px 15px 32px}.section{padding:58px 0}.windows-grid,.project-grid,.help-grid{grid-template-columns:1fr}.stats{gap:7px}.stat strong{font-size:17px}.stat span{font-size:9px}.creator-card,.about-card,.project{padding:23px}.footer-inner{padding:23px 0;flex-direction:column;align-items:flex-start;justify-content:center}#theme-picker{right:10px;bottom:10px;padding:8px;gap:6px}#theme-picker label{display:none}}
+@media(prefers-reduced-motion:reduce){.season-particle{display:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="wrap nav">
-    <a href="#top" class="brand">
-      <span class="brand-icon">
-        <img src="dravix-logo.png" alt="Dravix" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="fallback" style="display:none">D</span>
-      </span>
-      <span>Dravix<span class="gradient">.</span></span>
-    </a>
-
-    <nav class="nav-links" aria-label="Главная навигация">
-      <a href="#about">О проекте</a>
-      <a href="#projects">Проекты</a>
-      <a href="#apps">Приложения</a>
-      <a href="#windows11">Windows 11</a>
-      <a href="#windows10">Windows 10</a>
-      <a href="#contact" class="nav-cta">Контакт ↗</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="wrap nav">
+<a href="#top" class="brand"><span class="brand-icon"><img src="dravix-logo.png" alt="Dravix" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">D</span></span><span>Dravix<span class="gradient">.</span></span></a>
+<nav class="nav-links" aria-label="Главная навигация">
+<a href="#about">О проекте</a><a href="#projects">Проекты</a><a href="#apps">Приложения</a><a href="#windows11">Windows 11</a><a href="#windows10">Windows 10</a><a href="#contact" class="nav-cta">Контакт ↗</a>
+</nav></div></header>
 <main id="top">
 <section class="hero wrap">
-  <div class="pill"><span class="pulse"></span> DRAVIX DIGITAL ARCHIVE</div>
-  <h1>Windows.<br><span class="gradient">В новом измерении.</span></h1>
-  <p>Dravix Digital Archive — независимый каталог выпусков Windows 10 и Windows 11, авторских проектов и полезных инструментов. Здесь собраны сведения о версиях системы, разработки Dravix и материалы для пользователей.</p>
-
-  <div class="actions">
-    <a href="#windows11" class="btn btn-primary">Открыть каталог Windows ↗</a>
-    <a href="#projects" class="btn">Проекты Dravix</a>
-  </div>
-
-  <div class="showcase">
-    <div class="showcase-inner">
-      <div class="big-windows"><i></i><i></i><i></i><i></i></div>
-      <h2>Добро пожаловать в <span class="gradient">Dravix</span></h2>
-      <p>WINDOWS 10 · WINDOWS 11 · DRAVIX PROJECTS</p>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><strong>10</strong><span>WINDOWS 10</span></div>
-    <div class="stat"><strong>11</strong><span>WINDOWS 11</span></div>
-    <div class="stat"><strong>∞</strong><span>ИДЕИ И РАЗРАБОТКИ</span></div>
-  </div>
+<div class="pill"><span class="pulse"></span> DRAVIX DIGITAL ARCHIVE</div>
+<h1>Windows.<br><span class="gradient">В новом измерении.</span></h1>
+<p>Dravix Digital Archive — независимый каталог выпусков Windows 10 и Windows 11, авторских проектов и полезных инструментов. Здесь собраны сведения о версиях системы, разработки Dravix и материалы для пользователей.</p>
+<div class="actions"><a href="#windows11" class="btn btn-primary">Открыть каталог Windows ↗</a><a href="#projects" class="btn">Проекты Dravix</a></div>
+<div class="showcase"><div class="showcase-inner"><div class="big-windows"><i></i><i></i><i></i><i></i></div><h2>Добро пожаловать в <span class="gradient">Dravix</span></h2><p>WINDOWS 10 · WINDOWS 11 · DRAVIX PROJECTS</p></div></div>
+<div class="stats"><div class="stat"><strong>10</strong><span>WINDOWS 10</span></div><div class="stat"><strong>11</strong><span>WINDOWS 11</span></div><div class="stat"><strong>∞</strong><span>ИДЕИ И РАЗРАБОТКИ</span></div></div>
 </section>
-
 <section class="section wrap" id="about">
-  <div class="section-top">
-    <div class="eyebrow">01 / О ПРОЕКТЕ</div>
-    <h2>Знакомься с <span class="gradient">Dravix</span></h2>
-    <p class="description">Dravix Digital Archive — независимый авторский каталог, посвящённый выпускам Windows, программным инструментам и собственным экспериментальным разработкам. Содержание проекта обновляется по мере появления новых материалов.</p>
-  </div>
-
-  <div class="creator-grid">
-    <div class="glass creator-card">
-      <div class="avatar">
-        <img src="dravix-logo.png" alt="Логотип Dravix" onerror="this.style.display='none';this.parentElement.textContent='VM'">
-      </div>
-      <h3>VagifMusaev</h3>
-      <p>Автор и создатель независимого проекта Dravix Digital Archive.</p>
-      <a class="btn btn-primary" href="https://youtube.com/@vmusayeff?si=874QSKEbXznzCygh" target="_blank" rel="noopener noreferrer">Мой YouTube ↗</a>
-    </div>
-
-    <div class="glass about-card">
-      <h3>Что можно найти в каталоге</h3>
-      <p>На сайте представлены справочные карточки выпусков Windows 10 и Windows 11, ссылки на внешние страницы файлов, информация о приложении DravixFlash и сведения о проектах Dravix OS Pro и Dravix 11 Home.</p>
-      <div class="feature-grid">
-        <div class="feature"><strong>Windows 10</strong><span>Каталог выпусков и сборок</span></div>
-        <div class="feature"><strong>Windows 11</strong><span>Каталог выпусков и сборок</span></div>
-        <div class="feature"><strong>Dravix OS Pro</strong><span>Авторский проект на базе Windows 11 Pro</span></div>
-        <div class="feature"><strong>Dravix 11 Home</strong><span>Проект в разработке</span></div>
-      </div>
-    </div>
-  </div>
+<div class="section-top"><div class="eyebrow">01 / О ПРОЕКТЕ</div><h2>Знакомься с <span class="gradient">Dravix</span></h2><p class="description">Dravix Digital Archive — независимый авторский каталог, посвящённый выпускам Windows, программным инструментам и собственным экспериментальным разработкам. Содержание проекта обновляется по мере появления новых материалов.</p></div>
+<div class="creator-grid">
+<div class="glass creator-card"><div class="avatar"><img src="dravix-logo.png" alt="Логотип Dravix" onerror="this.style.display='none';this.parentElement.textContent='VM'"></div><h3>VagifMusaev</h3><p>Автор и создатель независимого проекта Dravix Digital Archive.</p><a class="btn btn-primary" href=Канал временно недоступен target="_blank" rel="noopener noreferrer">Мой YouTube ↗</a></div>
+<div class="glass about-card"><h3>Что можно найти в каталоге</h3><p>На сайте представлены справочные карточки выпусков Windows 10 и Windows 11, ссылки на внешние страницы файлов, информация о приложении DravixFlash и сведения о проектах Dravix OS Pro и Dravix 11 Home.</p>
+<div class="feature-grid"><div class="feature"><strong>Windows 10</strong><span>Каталог выпусков и сборок</span></div><div class="feature"><strong>Windows 11</strong><span>Каталог выпусков и сборок</span></div><div class="feature"><strong>Dravix OS Pro</strong><span>Авторский проект на базе Windows 11 Pro</span></div><div class="feature"><strong>Dravix 11 Home</strong><span>Проект в разработке</span></div></div></div></div>
 </section>
-
 <section class="section wrap" id="projects">
-  <div class="section-top">
-    <div class="eyebrow">02 / АВТОРСКИЕ РАЗРАБОТКИ</div>
-    <h2>Проекты <span class="gradient">Dravix</span></h2>
-    <p class="description">В этом разделе размещается информация об авторских проектах Dravix, их назначении и текущем состоянии.</p>
-  </div>
-
-  <div class="project-grid">
-    <a class="glass project" href="https://pixeldrain.com/u/Ej9m5Pon" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none;" aria-label="Открыть Dravix OS Pro">
-      <div class="project-no">PROJECT 01</div>
-      <h3>Dravix OS Pro <span style="font-size:14px;color:#929db3;font-weight:500;">(Windows 11 Pro)</span></h3>
-      <p>Авторский проект на базе Windows 11 Pro. Карточка ведёт на внешнюю страницу, где размещён файл проекта.</p>
-      <span class="status status-ready">● СТРАНИЦА ПРОЕКТА ↗</span>
-    </a>
-
-    <div class="glass project">
-      <div class="project-no">PROJECT 02</div>
-      <h3>Dravix 11 Home <span style="font-size:14px;color:#929db3;font-weight:500;">(Windows 11 Home)</span></h3>
-      <p>Домашнее направление проекта Dravix на базе Windows 11 Home. Разработка продолжается; публичная загрузка пока не представлена.</p>
-      <span class="status">● В РАЗРАБОТКЕ</span>
-    </div>
-  </div>
-
-  <div class="notice">
-    <strong>⚠ Информация о внешних файлах</strong>
-    <p>Ссылки на карточках ведут на сторонние хранилища. Перед использованием любого образа проверь его происхождение, целостность и совместимость с компьютером. Dravix является независимым проектом и не связан с Microsoft.</p>
-  </div>
+<div class="section-top"><div class="eyebrow">02 / АВТОРСКИЕ РАЗРАБОТКИ</div><h2>Проекты <span class="gradient">Dravix</span></h2><p class="description">В этом разделе размещается информация об авторских проектах Dravix, их назначении и текущем состоянии.</p></div>
+<div class="project-grid">
+<a class="glass project" href="https://pixeldrain.com/u/Ej9m5Pon" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none" aria-label="Открыть Dravix OS Pro"><div class="project-no">PROJECT 01</div><h3>Dravix OS Pro <span style="font-size:14px;color:var(--muted);font-weight:500">(Windows 11 Pro 26H2)</span></h3><p>Авторский проект на базе Windows 11 Pro. Карточка ведёт на внешнюю страницу, где размещён файл проекта.</p><span class="status status-ready">● СТРАНИЦА ПРОЕКТА ↗</span></a>
+<div class="glass project"><div class="project-no">PROJECT 02</div><h3>Dravix 11 Home <span style="font-size:14px;color:var(--muted);font-weight:500">(Windows 11 Home)</span></h3><p>Домашнее направление проекта Dravix на базе Windows 11 Home. Разработка продолжается; публичная загрузка пока не представлена.</p><span class="status">● В РАЗРАБОТКЕ</span></div>
+</div>
+<div class="notice"><strong>⚠ Информация о внешних файлах</strong><p>Ссылки на карточках ведут на сторонние хранилища. Перед использованием любого образа проверь его происхождение, целостность и совместимость с компьютером. Dravix является независимым проектом и не связан с Microsoft.</p></div>
 </section>
-
 <section class="section wrap" id="apps">
-  <div class="section-top">
-    <div class="eyebrow">03 / ПРОГРАММНЫЕ ИНСТРУМЕНТЫ</div>
-    <h2>Приложения <span class="gradient">Dravix</span></h2>
-    <p class="description">В этом разделе собраны сведения о программных инструментах и материалах, опубликованных в рамках проекта Dravix.</p>
-  </div>
-
-  <div class="project-grid">
-    <a class="glass project" href="https://drive.google.com/drive/folders/18w8vWwwj15s0zc6GsxGbtQHioxuJN5vA?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Открыть каталог DravixFlash в Google Drive" style="display:block;color:inherit;text-decoration:none;">
-      <div class="project-no">DRAVIX APP 01</div>
-      <div class="windows-logo" style="margin-top:22px;margin-bottom:0;"><i></i><i></i><i></i><i></i></div>
-      <h3>DravixFlash ↗</h3>
-      <p>Приложение и материалы DravixFlash. Перейди в каталог, чтобы посмотреть доступные файлы и информацию о приложении.</p>
-      <span class="status status-ready">● ОТКРЫТЬ КАТАЛОГ</span>
-    </a>
-  </div>
+<div class="section-top"><div class="eyebrow">03 / ПРОГРАММНЫЕ ИНСТРУМЕНТЫ</div><h2>Приложения <span class="gradient">Dravix</span></h2><p class="description">В этом разделе собраны сведения о программных инструментах и материалах, опубликованных в рамках проекта Dravix.</p></div>
+<div class="project-grid"><a class="glass project" href="https://drive.google.com/drive/folders/18w8vWwwj15s0zc6GsxGbtQHioxuJN5vA?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Открыть каталог DravixFlash в Google Drive" style="display:block;color:inherit;text-decoration:none"><div class="project-no">DRAVIX APP 01</div><div class="windows-logo" style="margin-top:22px;margin-bottom:0"><i></i><i></i><i></i><i></i></div><h3>DravixFlash ↗</h3><p>Приложение и материалы DravixFlash. Перейди в каталог, чтобы посмотреть доступные файлы и информацию о приложении.</p><span class="status status-ready">● ОТКРЫТЬ КАТАЛОГ</span></a></div>
 </section>
-
 <section class="section wrap" id="windows11">
-  <div class="section-top">
-    <div class="eyebrow">04 / КАТАЛОГ ВЕРСИЙ</div>
-    <h2>Windows <span class="gradient">11</span></h2>
-    <p class="description">Справочные карточки выпусков Windows 11. Воспользуйся поиском, чтобы быстрее найти нужную версию.</p>
-  </div>
-
-  <div class="search">
-    <input type="search" id="searchInput" placeholder="⌕  Найти Windows 11, 25H2, 24H2..." autocomplete="off" aria-label="Поиск версий Windows">
-  </div>
-
-  <div class="windows-grid">
-    <article class="glass windows-card" data-name="Windows 11 25H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>25H2</h3><p>Windows 11 25H2</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">Pro</span><span class="tag">Home</span></div>
-      <div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/nRjp7Bnc" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 11 24H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>24H2</h3><p>Windows 11 24H2</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">Pro</span><span class="tag">Home</span></div>
-      <div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/3SHLA4jw" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 11 23H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>23H2</h3><p>Архивный выпуск Windows 11</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div>
-      <div class="download"><a class="btn" href="https://drive.google.com/file/d/1ZJuIzZTtlQ1c7-2VC1kxYj3kTH-Izm-J/view" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 11 22H2 Русский">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>22H2</h3><p>Windows 11 22H2 — Русский x64</p>
-      <div class="tags"><span class="tag">Русский</span><span class="tag">64-bit</span><span class="tag">ISO</span></div>
-      <div class="download"><a class="btn" href="https://www.mediafire.com/file/bz7v8gwsz81ty69/Win11_22H2_1702_Russian_x64.ISO/file" target="_blank" rel="noopener noreferrer">Открыть ISO ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 11 21H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>21H2</h3><p>Первый выпуск Windows 11</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/2RVDpBXk" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-  </div>
-</section>
-
+<div class="section-top"><div class="eyebrow">04 / КАТАЛОГ ВЕРСИЙ</div><h2>Windows <span class="gradient">11</span></h2><p class="description">Справочные карточки выпусков Windows 11. Воспользуйся поиском, чтобы быстрее найти нужную версию.</p></div>
+<div class="search"><input type="search" id="searchInput" placeholder="⌕  Найти Windows 11, 25H2, 24H2..." autocomplete="off" aria-label="Поиск версий Windows"></div>
+<div class="windows-grid">
+<article class="glass windows-card" data-name="Windows 11 25H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>25H2</h3><p>Windows 11 25H2</p><div class="tags"><span class="tag">64-bit</span><span class="tag">Pro</span><span class="tag">Home</span></div><div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/nRjp7Bnc" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 11 24H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>24H2</h3><p>Windows 11 24H2</p><div class="tags"><span class="tag">64-bit</span><span class="tag">Pro</span><span class="tag">Home</span></div><div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/3SHLA4jw" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 11 23H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>23H2</h3><p>Архивный выпуск Windows 11</p><div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div><div class="download"><a class="btn" href="https://drive.google.com/file/d/1ZJuIzZTtlQ1c7-2VC1kxYj3kTH-Izm-J/view" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 11 22H2 Русский"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>22H2</h3><p>Windows 11 22H2 — Русский x64</p><div class="tags"><span class="tag">Русский</span><span class="tag">64-bit</span><span class="tag">ISO</span></div><div class="download"><a class="btn" href="https://www.mediafire.com/file/bz7v8gwsz81ty69/Win11_22H2_1702_Russian_x64.ISO/file" target="_blank" rel="noopener noreferrer">Открыть ISO ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 11 21H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 11</span><h3>21H2</h3><p>Первый выпуск Windows 11</p><div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/2RVDpBXk" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+</div></section>
 <section class="section wrap" id="windows10">
-  <div class="section-top">
-    <div class="eyebrow">05 / КАТАЛОГ ВЕРСИЙ</div>
-    <h2>Windows <span class="gradient">10</span></h2>
-    <p class="description">Справочные карточки выпусков Windows 10 и ссылки на внешние страницы файлов.</p>
-  </div>
-
-  <div class="windows-grid">
-    <article class="glass windows-card" data-name="Windows 10 22H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>22H2</h3><p>Windows 10 22H2</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div>
-      <div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/r51kRbGA" target="_blank" rel="noopener noreferrer">Открыть ISO ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 21H2">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>21H2</h3><p>Архивный выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/tbysZcjJ" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 1809">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1809</h3><p>Архивный выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/2RVDpBXk" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 1803">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1803</h3><p>Архивный выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/8aftN8PF" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 1709">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1709</h3><p>Архивный выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/tbysZcjJ" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 1607">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1607</h3><p>Архивный выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/ivnsMPze" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-
-    <article class="glass windows-card" data-name="Windows 10 1507">
-      <div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1507</h3><p>Первый выпуск Windows 10</p>
-      <div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div>
-      <div class="download"><a class="btn" href="https://pixeldrain.com/u/8aftN8PF" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div>
-    </article>
-  </div>
-
-  <div class="notice">
-    <strong>Об использовании материалов</strong>
-    <p>Dravix — независимый справочный проект. Ссылки могут вести на внешние файловые хранилища. Перед установкой проверь источник, целостность файла и соответствие версии своему устройству.</p>
-  </div>
+<div class="section-top"><div class="eyebrow">05 / КАТАЛОГ ВЕРСИЙ</div><h2>Windows <span class="gradient">10</span></h2><p class="description">Справочные карточки выпусков Windows 10 и ссылки на внешние страницы файлов.</p></div>
+<div class="windows-grid">
+<article class="glass windows-card" data-name="Windows 10 22H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>22H2</h3><p>Windows 10 22H2</p><div class="tags"><span class="tag">64-bit</span><span class="tag">ISO</span></div><div class="download"><a class="btn btn-primary" href="https://pixeldrain.com/u/r51kRbGA" target="_blank" rel="noopener noreferrer">Открыть ISO ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 21H2"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>21H2</h3><p>Архивный выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/tbysZcjJ" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 1809"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1809</h3><p>Архивный выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/2RVDpBXk" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 1803"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1803</h3><p>Архивный выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/8aftN8PF" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 1709"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1709</h3><p>Архивный выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/tbysZcjJ" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 1607"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1607</h3><p>Архивный выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/ivnsMPze" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+<article class="glass windows-card" data-name="Windows 10 1507"><div class="windows-logo"><i></i><i></i><i></i><i></i></div><span class="version">Windows 10</span><h3>1507</h3><p>Первый выпуск Windows 10</p><div class="tags"><span class="tag">64-bit</span><span class="tag">32-bit</span></div><div class="download"><a class="btn" href="https://pixeldrain.com/u/8aftN8PF" target="_blank" rel="noopener noreferrer">Открыть файл ↗</a></div></article>
+</div>
+<div class="notice"><strong>Об использовании материалов</strong><p>Dravix — независимый справочный проект. Ссылки могут вести на внешние файловые хранилища. Перед установкой проверь источник, целостность файла и соответствие версии своему устройству.</p></div>
 </section>
-
 <section class="section wrap" id="help">
-  <div class="section-top">
-    <div class="eyebrow">06 / РУКОВОДСТВО</div>
-    <h2>Как пользоваться <span class="gradient">каталогом</span></h2>
-    <p class="description">Несколько простых шагов помогут найти нужный выпуск и перейти к соответствующей странице файла.</p>
-  </div>
-
-  <div class="help-grid">
-    <div class="glass help-card"><span class="num">STEP 01</span><h3>Найди выпуск</h3><p>Выбери раздел Windows 10 или Windows 11 и просмотри доступные карточки версий.</p></div>
-    <div class="glass help-card"><span class="num">STEP 02</span><h3>Открой страницу</h3><p>Нажми на кнопку в карточке. Откроется внешнее файловое хранилище.</p></div>
-    <div class="glass help-card"><span class="num">STEP 03</span><h3>Проверь сведения</h3><p>Перед загрузкой проверь название выпуска, архитектуру и источник файла.</p></div>
-  </div>
+<div class="section-top"><div class="eyebrow">06 / РУКОВОДСТВО</div><h2>Как пользоваться <span class="gradient">каталогом</span></h2><p class="description">Несколько простых шагов помогут найти нужный выпуск и перейти к соответствующей странице файла.</p></div>
+<div class="help-grid"><div class="glass help-card"><span class="num">STEP 01</span><h3>Найди выпуск</h3><p>Выбери раздел Windows 10 или Windows 11 и просмотри доступные карточки версий.</p></div><div class="glass help-card"><span class="num">STEP 02</span><h3>Открой страницу</h3><p>Нажми на кнопку в карточке. Откроется внешнее файловое хранилище.</p></div><div class="glass help-card"><span class="num">STEP 03</span><h3>Проверь сведения</h3><p>Перед загрузкой проверь название выпуска, архитектуру и источник файла.</p></div></div>
 </section>
-
 <section class="section wrap" id="contact">
-  <div class="glass contact">
-    <div class="eyebrow">07 / СВЯЗЬ И ОБНОВЛЕНИЯ</div>
-    <h2>Следи за <span class="gradient">Dravix.</span></h2>
-    <p class="description">Новости, новые материалы и развитие авторских проектов публикуются на YouTube-канале.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://youtube.com/@vmusayeff?si=874QSKEbXznzCygh" target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a>
-      <a class="btn" href="#top">Наверх ↑</a>
-    </div>
-  </div>
+<div class="glass contact"><div class="eyebrow">07 / СВЯЗЬ И ОБНОВЛЕНИЯ</div><h2>Следи за <span class="gradient">Dravix.</span></h2><p class="description">Новости, новые материалы и развитие авторских проектов публикуются на YouTube-канале.</p><div class="actions"><a class="btn btn-primary" href=Канал временно недоступен target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a><a class="btn" href="#top">Наверх ↑</a></div></div>
 </section>
 </main>
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">Dravix Digital Archive</div><p>Авторский независимый проект · VagifMusaev</p></div><div class="footer-copy">© 2026 Dravix · Информационный каталог</div></div></footer>
 
-<footer>
-  <div class="wrap footer-inner">
-    <div>
-      <div class="footer-brand">Dravix Digital Archive</div>
-      <p>Авторский независимый проект · VagifMusaev</p>
-    </div>
-    <div class="footer-copy">© 2026 Dravix · Информационный каталог</div>
-  </div>
-</footer>
+<div id="theme-picker" aria-label="Настройки оформления"><span aria-hidden="true">◐</span><label for="theme-select">Оформление</label><select id="theme-select" aria-label="Выбрать тему"><option value="auto">Авто</option><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div>
+<div id="season-effects" aria-hidden="true"></div>
 
 <script>
-const searchInput = document.getElementById("searchInput");
-const cards = document.querySelectorAll(".windows-card");
+(() => {
+  const THEME_KEY = "dravix-theme-preference";
+  const allowed = ["auto", "dark", "light"];
+  const select = document.getElementById("theme-select");
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  let preference = "auto";
 
-if (searchInput) {
-  searchInput.addEventListener("input", function () {
-    const query = this.value.toLowerCase().trim();
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (allowed.includes(saved)) preference = saved;
+  } catch (_) {}
 
-    cards.forEach(card => {
-      const name = (card.dataset.name || "").toLowerCase();
-      card.classList.toggle("hidden", !name.includes(query));
-    });
+  function applyTheme() {
+    const theme = preference === "auto" ? (media.matches ? "light" : "dark") : preference;
+    document.documentElement.dataset.theme = theme;
+    select.value = preference;
+  }
+
+  select.value = preference;
+  select.addEventListener("change", () => {
+    preference = select.value;
+    try { localStorage.setItem(THEME_KEY, preference); } catch (_) {}
+    applyTheme();
   });
-}
+
+  if (media.addEventListener) media.addEventListener("change", () => {
+    if (preference === "auto") applyTheme();
+  });
+  else if (media.addListener) media.addListener(() => {
+    if (preference === "auto") applyTheme();
+  });
+
+  const effects = document.getElementById("season-effects");
+  const seasonalSymbols = {
+    spring: ["✿", "❀", "✧", "·"],
+    summer: ["✦", "☀", "✧", "·"],
+    autumn: ["🍂", "🍁", "🍂", "·"],
+    winter: ["❄", "❅", "✧", "·"],
+    holiday: ["❄", "❅", "✦", "🎄", "✧"]
+  };
+
+  function getSeason(date = new Date()) {
+    const month = date.getMonth(); // январь = 0
+    if (month === 11) return "holiday"; // 1–31 декабря
+    if (month === 0 || month === 1) return "winter";
+    if (month >= 2 && month <= 4) return "spring";
+    if (month >= 5 && month <= 7) return "summer";
+    return "autumn";
+  }
+
+  function applySeason() {
+    const season = getSeason();
+    document.documentElement.dataset.season = season;
+    effects.replaceChildren();
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const symbols = seasonalSymbols[season];
+    const amount = window.innerWidth < 650 ? 12 : 23;
+    for (let i = 0; i < amount; i++) {
+      const particle = document.createElement("span");
+      particle.className = "season-particle";
+      particle.textContent = symbols[i % symbols.length];
+      particle.style.setProperty("--left", `${Math.random() * 100}%`);
+      particle.style.setProperty("--duration", `${10 + Math.random() * 14}s`);
+      particle.style.setProperty("--delay", `${-Math.random() * 20}s`);
+      particle.style.setProperty("--drift", `${-65 + Math.random() * 130}px`);
+      particle.style.setProperty("--opacity", `${0.2 + Math.random() * 0.45}`);
+      particle.style.fontSize = `${11 + Math.random() * 12}px`;
+      effects.appendChild(particle);
+    }
+  }
+
+  applyTheme();
+  applySeason();
+
+  // Автоматически обновляем сезон ровно после наступления нового дня.
+  function scheduleSeasonUpdate() {
+    const now = new Date();
+    const nextMidnight = new Date(
+      now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1
+    );
+    setTimeout(() => {
+      applySeason();
+      scheduleSeasonUpdate();
+    }, nextMidnight - now);
+  }
+  scheduleSeasonUpdate();
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applySeason, 250);
+  }, { passive: true });
+
+  // Поиск действует на карточки Windows 10 и Windows 11.
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".windows-card");
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const query = this.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const name = (card.dataset.name || "").toLowerCase();
+        card.classList.toggle("hidden", !name.includes(query));
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
